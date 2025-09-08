@@ -1,3 +1,21 @@
+<?php
+    function calculationResults($voltage, $current, $rateSen){
+        $power = $voltage*$current/1000;
+        $rateRM = $rateSen/100;
+
+        echo "<div class='mt-4 mb-4 p-3 font-weight-bold border border-dark rounded'>";
+        echo "POWER: " . $power . "kw<br>";
+        echo "RATE: " . $rateRM . "RM<br>";
+        echo "</div>";
+        
+        echo "<table class='table'>";
+        echo "<tr style='border-bottom: 2px solid black;'><th>#</th><th>Hour</th><th>Energy (kWh)</th><th>TOTAL (RM)</th></tr>";
+        for( $i= 1; $i<25; $i++){
+            echo "<tr><td class='font-weight-bold'>$i</td><td>$i</td><td>" . $power*$i . "</td><td>" . number_format($power*$i*$rateRM, 2) . "</td></tr>";
+        }
+        echo "</table>";
+    }
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,22 +55,8 @@
         $current = $_POST["current"];
         $rateSen = $_POST["rateSen"];
 
-        $power = $voltage*$current/1000;
-        $rateRM = $rateSen/100;
-
-        echo "<div class='mt-4 mb-4 p-3 font-weight-bold border border-dark rounded'>";
-        echo "POWER: " . $power . "kw<br>";
-        echo "RATE: " . $rateRM . "RM<br>";
-        echo "</div>";
-        
-        echo "<table class='table'>";
-        echo "<tr style='border-bottom: 2px solid black;'><th>#</th><th>Hour</th><th>Energy (kWh)</th><th>TOTAL (RM)</th></tr>";
-        for( $i= 1; $i<25; $i++){
-            echo "<tr><td class='font-weight-bold'>$i</td><td>$i</td><td>" . $power*$i . "</td><td>" . number_format($power*$i*$rateRM, 2) . "</td></tr>";
-        }
-        echo "</table>";
+        calculationResults($voltage, $current, $rateSen);
     }
-    
     ?>
     </div>
 </body>
